@@ -16,6 +16,10 @@ export default defineConfig({
     },
     test: {
         environment: 'jsdom',
+        // Node 25+ ships its own global localStorage, undefined unless given a
+        // file, and it shadows jsdom's. Switched off so the tests see the
+        // browser's version on any Node; harmless on 22, where it is off anyway.
+        execArgv: ['--no-experimental-webstorage'],
         // Tests sit next to the code they cover, so the existing Prettier,
         // ESLint and vue-tsc globs over resources/ pick them up unchanged.
         include: ['resources/js/**/*.test.ts'],
